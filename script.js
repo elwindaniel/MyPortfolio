@@ -109,3 +109,43 @@ const observer = new IntersectionObserver(function (entries) {
 document.querySelectorAll(".skills-icons i").forEach((icon) => {
   observer.observe(icon);
 });
+
+
+// --- FORM SUBMISSION TO GOOGLE FORMS ---
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("contact-form");
+  const formMessage = document.getElementById("form-message");
+
+  if (!form) return; // Safety check
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    // Show loading text
+    formMessage.textContent = "Sending...";
+    formMessage.className = "info";
+    formMessage.style.display = "block";
+
+    // Send form data to Google
+    fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      mode: "no-cors",
+    })
+      .then(() => {
+        // Show success message
+        formMessage.textContent = "✅ Thank you! Your message has been sent successfully.";
+        formMessage.className = "success";
+        form.reset();
+
+        // Hide the message after 5 seconds
+        setTimeout(() => {
+          formMessage.style.display = "none";
+        }, 5000);
+      })
+      .catch(() => {
+        formMessage.textContent = "❌ Something went wrong. Please try again.";
+        formMessage.className = "error";
+      });
+  });
+});

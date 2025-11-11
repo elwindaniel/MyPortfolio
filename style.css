@@ -152,7 +152,7 @@ a:hover {
   color: var(--text-color-medium);
   transition: color 0.3s;
   position: relative;
-  padding: 0.5rem 0;
+  padding: 0.5rem;
   font-weight: 600;
 }
 
@@ -176,7 +176,7 @@ a:hover {
 }
 
 .nav-contact-btn {
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 2rem;
   background: var(--gradient-primary);
   color: #fff;
   border-radius: 0.5rem;
